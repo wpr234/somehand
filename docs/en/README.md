@@ -25,6 +25,7 @@ Use this index by entrypoint. CLI is for running the packaged tool; API is for e
 | [API Usage](api.md) | Stable Python imports, one-step engines, and session hooks |
 | [Configuration](configuration.md) | Which config file to edit and the fields that usually matter |
 | [Assets & Models](assets-and-models.md) | Download commands, local paths, supported config families |
+| [INSPIRE Left Offline Bridge](inspire-left-offline-bridge.md) | Transport-free q6 validation, mapping, and fake output |
 | [Maintainer Guide](maintainer-guide.md) | Docs rules, verification commands, model-update workflow |
 
 ---

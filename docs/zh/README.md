@@ -25,6 +25,7 @@
 | [API 用法](api.md) | 稳定 Python import、单步 engine、session hook |
 | [配置说明](configuration.md) | 该改哪个配置文件，以及通常需要关注的字段 |
 | [资产与模型](assets-and-models.md) | 下载命令、本地路径、已覆盖的配置家族 |
+| [INSPIRE 左手离线桥接](inspire-left-offline-bridge.md) | 无传输的 q6 校验、映射与 fake 输出 |
 | [维护指南](maintainer-guide.md) | 文档规则、验证命令、模型更新流程 |
 
 ---
