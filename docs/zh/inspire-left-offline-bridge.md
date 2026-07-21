@@ -30,4 +30,3 @@ q6 顺序固定如下：
 `InspireCommandSink` 是抽象输出边界。目前唯一实现是 `FakeInspireCommandSink`，仅在内存中保存已接收命令数、最后一条命令及其时间戳，以及最后一次拒绝的原因和时间戳。
 
 真实 DDS 发布、`rt/inspire/cmd`、串口输出、ROS 2 节点以及真实机械手或机器人输出均未实现。该离线模块未接入任何 CLI 命令或 real backend。
-

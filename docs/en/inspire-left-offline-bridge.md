@@ -30,4 +30,3 @@ The q6 order is fixed:
 `InspireCommandSink` is the output boundary. The only implementation is `FakeInspireCommandSink`, which stores the accepted-command count, last command and timestamp, plus the last rejection reason and timestamp in memory.
 
 Real DDS publishing, `rt/inspire/cmd`, serial output, ROS 2 nodes, and real hand or robot output are not implemented. The offline module is not connected to any CLI command or real backend.
-

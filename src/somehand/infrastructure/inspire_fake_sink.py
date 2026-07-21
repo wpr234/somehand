@@ -25,4 +25,3 @@ class FakeInspireCommandSink:
     def record_rejection(self, reason: str, *, timestamp: float) -> None:
         self.rejection_reason = reason
         self.rejection_timestamp = timestamp
-
