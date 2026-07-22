@@ -141,6 +141,25 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    replay.add_argument(
+        "--manus-smooth-alpha",
+        type=float,
+        default=0.22,
+        help=(
+            "Calibrated MANUS EMA coefficient in (0, 1]. "
+            "Larger values respond faster but filter less."
+        ),
+    )
+    replay.add_argument(
+        "--manus-max-step-rad",
+        type=float,
+        default=0.035,
+        help=(
+            "Maximum calibrated Revo2 joint change per processed "
+            "frame in radians. Must be positive."
+        ),
+    )
+
     dump_video = subparsers.add_parser("dump-video", help="Render a replay recording to MP4 as fast as possible")
     add_dump_video_args(dump_video)
 
@@ -221,6 +240,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     manus_bihand_ros2.add_argument(
         "--right-manus-calibration", required=True
+    )
+
+    manus_bihand_ros2.add_argument(
+        "--manus-smooth-alpha",
+        type=float,
+        default=0.22,
+        help=(
+            "Calibrated MANUS EMA coefficient in (0, 1]. "
+            "Larger values respond faster but filter less."
+        ),
+    )
+    manus_bihand_ros2.add_argument(
+        "--manus-max-step-rad",
+        type=float,
+        default=0.035,
+        help=(
+            "Maximum calibrated Revo2 joint change per processed "
+            "frame in radians. Must be positive."
+        ),
     )
 
     hc_mocap = subparsers.add_parser("hc-mocap", help="Retarget from a live hc_mocap UDP stream")

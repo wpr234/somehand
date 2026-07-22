@@ -495,6 +495,8 @@ class CalibratedManusRetargetingEngine(RetargetingEngine):
         *,
         calibration_path: str | Path,
         input_type: str = "manus_ros2",
+        smooth_alpha: float = 0.22,
+        max_step_rad: float = 0.035,
     ) -> None:
         super().__init__(config, input_type=input_type)
         if not config.hand.name.startswith("revo2_"):
@@ -517,6 +519,8 @@ class CalibratedManusRetargetingEngine(RetargetingEngine):
             bounds=self.retargeter._bounds,
             profile=self.calibration_profile,
             side=config.hand.side,
+            smooth_alpha=smooth_alpha,
+            max_step_rad=max_step_rad,
         )
         self._calibrated_frame_count = 0
 
@@ -527,11 +531,15 @@ class CalibratedManusRetargetingEngine(RetargetingEngine):
         *,
         calibration_path: str | Path,
         input_type: str = "manus_ros2",
+        smooth_alpha: float = 0.22,
+        max_step_rad: float = 0.035,
     ) -> "CalibratedManusRetargetingEngine":
         return cls(
             load_retargeting_config(config_path),
             calibration_path=calibration_path,
             input_type=input_type,
+            smooth_alpha=smooth_alpha,
+            max_step_rad=max_step_rad,
         )
 
     def process(

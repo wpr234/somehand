@@ -73,17 +73,23 @@ class BiHandRetargetingEngine:
         left_calibration_path: str,
         right_calibration_path: str,
         input_type: str = "manus_bihand_ros2",
+        smooth_alpha: float = 0.22,
+        max_step_rad: float = 0.035,
     ) -> "BiHandRetargetingEngine":
         config = load_bihand_config(config_path)
         left_engine = CalibratedManusRetargetingEngine.from_config_path(
             config.left_config_path,
             calibration_path=left_calibration_path,
             input_type=input_type,
+            smooth_alpha=smooth_alpha,
+            max_step_rad=max_step_rad,
         )
         right_engine = CalibratedManusRetargetingEngine.from_config_path(
             config.right_config_path,
             calibration_path=right_calibration_path,
             input_type=input_type,
+            smooth_alpha=smooth_alpha,
+            max_step_rad=max_step_rad,
         )
         return cls(
             config,

@@ -227,11 +227,49 @@ def build_bihand_engine(
         raise ValueError(
             "Both left and right MANUS calibrations are required"
         )
+    factory_kwargs = {
+        "config_path": args.config,
+        "left_calibration_path": left_calibration,
+        "right_calibration_path": right_calibration,
+        "input_type": input_type,
+    }
+
+    smooth_alpha = getattr(
+        args,
+        "manus_smooth_alpha",
+        None,
+    )
+    max_step_rad = getattr(
+        args,
+        "manus_max_step_rad",
+        None,
+    )
+
+    if smooth_alpha is not None:
+        factory_kwargs["smooth_alpha"] = float(
+            smooth_alpha
+        )
+    if max_step_rad is not None:
+        factory_kwargs["max_step_rad"] = float(
+            max_step_rad
+        )
+
+    effective_smooth_alpha = float(
+        factory_kwargs.get("smooth_alpha", 0.22)
+    )
+    effective_max_step_rad = float(
+        factory_kwargs.get("max_step_rad", 0.035)
+    )
+
+    print(
+        "Calibrated MANUS filter: "
+        f"smooth_alpha={effective_smooth_alpha} "
+        f"max_step_rad={effective_max_step_rad}",
+        flush=True,
+    )
+
     return BiHandRetargetingEngine.from_calibrated_manus_paths(
-        config_path=args.config,
-        left_calibration_path=left_calibration,
-        right_calibration_path=right_calibration,
-        input_type=input_type,
+        **factory_kwargs
     )
 
 
