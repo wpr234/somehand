@@ -124,6 +124,22 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_args(replay)
     replay.add_argument("--recording", required=True, help="Path to a saved hand-tracking recording")
     replay.add_argument("--loop", action="store_true", help="Loop the saved recording indefinitely")
+    replay.add_argument(
+        "--left-manus-calibration",
+        default=None,
+        help=(
+            "Left MANUS calibration JSON for a recording whose "
+            "input_type is manus_bihand_ros2. Viewer only."
+        ),
+    )
+    replay.add_argument(
+        "--right-manus-calibration",
+        default=None,
+        help=(
+            "Right MANUS calibration JSON for a recording whose "
+            "input_type is manus_bihand_ros2. Viewer only."
+        ),
+    )
 
     dump_video = subparsers.add_parser("dump-video", help="Render a replay recording to MP4 as fast as possible")
     add_dump_video_args(dump_video)

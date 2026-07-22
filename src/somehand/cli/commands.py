@@ -487,14 +487,75 @@ def _run_bihand_video(args: argparse.Namespace) -> None:
     _finalize_bihand_run(args, summary=summary, source=source)
 
 
+def _bihand_replay_engine_input_type(args, metadata) -> str:
+    left_calibration = getattr(
+        args,
+        "left_manus_calibration",
+        None,
+    )
+    right_calibration = getattr(
+        args,
+        "right_manus_calibration",
+        None,
+    )
+
+    if left_calibration is None and right_calibration is None:
+        return "replay"
+
+    if left_calibration is None or right_calibration is None:
+        raise ValueError(
+            "Calibrated bi-hand MANUS replay requires both "
+            "--left-manus-calibration and "
+            "--right-manus-calibration"
+        )
+
+    if getattr(args, "hand", None) != "both":
+        raise ValueError(
+            "Calibrated bi-hand MANUS replay requires --hand both"
+        )
+
+    if getattr(args, "backend", "viewer") != "viewer":
+        raise ValueError(
+            "Calibrated bi-hand MANUS replay is viewer-only"
+        )
+
+    recorded_input_type = str(
+        metadata.get("input_type", "")
+    )
+    if recorded_input_type != "manus_bihand_ros2":
+        raise ValueError(
+            "Calibration arguments may only be used with a "
+            "manus_bihand_ros2 recording; recorded input type is "
+            f"{recorded_input_type!r}"
+        )
+
+    # Reuse exactly the same calibrated engine semantics as live MANUS.
+    return "manus_bihand_ros2"
+
+
 def _run_bihand_replay(args: argparse.Namespace) -> None:
     source = _wrap_bihand_source_for_recording(
         create_bihand_recording_source(recording_path=args.recording),
         record_output_path=args.record_output,
     )
-    engine = _build_bihand_engine(args, input_type="replay")
-    session = _build_bihand_session(engine, visualize=True, show_preview=False)
     metadata = getattr(source, "recording_metadata", {})
+    engine_input_type = _bihand_replay_engine_input_type(
+        args,
+        metadata,
+    )
+    print(
+        f"Replay engine input type: {engine_input_type}",
+        flush=True,
+    )
+    engine = _build_bihand_engine(
+        args,
+        input_type=engine_input_type,
+    )
+    session = _build_bihand_session(
+        engine,
+        visualize=True,
+        show_preview=False,
+    )
     _print_bihand_startup(
         engine,
         source_desc=source.source_desc,
